@@ -4,30 +4,62 @@ import Home from "./pages/Home";
 import Profile from "./pages/Profile";
 import Dashboard from "./pages/Dashboard";
 import Scholarships from "./pages/Scholarships";
+import ScholarshipDetails from "./pages/ScholarshipDetails";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-
+import AIChatbox from "./components/AIChatbox";
 
 function App() {
-
   return (
     <BrowserRouter>
 
       <Routes>
 
-        <Route path="/" element={<Home />} />
+        {/* Home */}
+        <Route
+          path="/"
+          element={<Home />}
+        />
 
-        <Route path="/login" element={<Login />} />
+        {/* Authentication */}
+        <Route
+          path="/login"
+          element={<Login />}
+        />
 
-        <Route path="/signup" element={<Signup />} />
+        <Route
+          path="/signup"
+          element={<Signup />}
+        />
 
-        <Route path="/profile" element={<Profile />} />
+        {/* Student Profile */}
+        <Route
+          path="/profile"
+          element={<Profile />}
+        />
 
-        <Route path="/dashboard" element={<Dashboard />} />
+        {/* Dashboard */}
+        <Route
+          path="/dashboard"
+          element={<Dashboard />}
+        />
 
-        <Route path="/scholarships" element={<Scholarships />} />
+        {/* Scholarships */}
+        <Route
+          path="/scholarships"
+          element={<Scholarships />}
+        />
+
+        {/* Scholarship Details */}
+        <Route
+          path="/scholarships/:id"
+          element={<ScholarshipDetails />}
+        />
 
       </Routes>
+
+      {/* AI Chatbox appears on every page */}
+      <AIChatbox />
 
     </BrowserRouter>
   );
