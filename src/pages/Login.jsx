@@ -1,5 +1,19 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  Lock,
+  Mail,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 
 function Login() {
   const navigate = useNavigate();
@@ -8,24 +22,54 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  // Forgot password states
+  // Forgot password
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [resetEmail, setResetEmail] = useState("");
   const [resetSent, setResetSent] = useState(false);
 
+  // Page transitions
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [isCreatingAccount, setIsCreatingAccount] = useState(false);
+
+  // =========================================================
+  // LOGIN
+  // =========================================================
+
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // Backend authentication will be connected here later.
-    navigate("/dashboard");
+    setIsLoggingIn(true);
+
+    setTimeout(() => {
+      navigate("/dashboard");
+    }, 650);
   };
+
+  // =========================================================
+  // CREATE ACCOUNT
+  // =========================================================
+
+  const handleCreateAccount = () => {
+    setIsCreatingAccount(true);
+
+    setTimeout(() => {
+      navigate("/signup");
+    }, 650);
+  };
+
+  // =========================================================
+  // FORGOT PASSWORD
+  // =========================================================
 
   const handleForgotPassword = (e) => {
     e.preventDefault();
 
-    // Backend password reset will be connected here later.
     setResetSent(true);
   };
+
+  // =========================================================
+  // BACK TO LOGIN
+  // =========================================================
 
   const handleBackToLogin = () => {
     setShowForgotPassword(false);
@@ -34,483 +78,714 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center px-6 py-10 relative overflow-hidden">
+    <motion.main
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity:
+          isLoggingIn || isCreatingAccount ? 0 : 1,
 
-      {/* ================= BACKGROUND DECORATION ================= */}
+        x: isLoggingIn
+          ? "100%"
+          : isCreatingAccount
+          ? "-100%"
+          : 0,
+      }}
+      transition={{
+        duration: 0.65,
+        ease: [0.76, 0, 0.24, 1],
+      }}
+      className="min-h-screen bg-[#f5f7fb] relative overflow-hidden flex items-center justify-center px-4 py-8 sm:px-6"
+    >
+      {/* ===================================================== */}
+      {/* BACKGROUND */}
+      {/* ===================================================== */}
 
-      <div className="absolute top-10 left-10 w-40 h-40 bg-blue-200 rounded-full blur-3xl opacity-40"></div>
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
 
-      <div className="absolute bottom-10 right-10 w-56 h-56 bg-indigo-200 rounded-full blur-3xl opacity-40"></div>
+        {/* Top glow */}
+        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-blue-200/30 blur-[100px]" />
 
+        {/* Bottom glow */}
+        <div className="absolute -bottom-48 -right-40 w-[550px] h-[550px] rounded-full bg-indigo-200/25 blur-[110px]" />
 
-      {/* ================= MAIN CARD ================= */}
+        {/* Professional grid */}
+        <div
+          className="absolute inset-0 opacity-[0.035]"
+          style={{
+            backgroundImage:
+              "linear-gradient(#172554 1px, transparent 1px), linear-gradient(90deg, #172554 1px, transparent 1px)",
+            backgroundSize: "42px 42px",
+          }}
+        />
 
-      <div className="relative w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+      </div>
 
+      {/* ===================================================== */}
+      {/* MAIN AUTH CONTAINER */}
+      {/* ===================================================== */}
 
-        {/* ================= LEFT SIDE ================= */}
+      <div className="relative z-10 w-full max-w-[1120px]">
 
-        <div className="hidden md:flex bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-12 flex-col justify-between">
+        {/* ================================================= */}
+        {/* TOP BRANDING */}
+        {/* ================================================= */}
 
-          <div>
+        <div className="flex items-center justify-between mb-5 px-2">
 
-            <Link
-              to="/"
-              className="text-2xl font-bold"
-            >
-              🎓 ScholarSense AI
-            </Link>
+          <Link
+            to="/"
+            className="flex items-center gap-2.5 group"
+          >
 
+            <div className="w-9 h-9 rounded-xl bg-[#0f2747] text-white flex items-center justify-center shadow-sm group-hover:bg-blue-700 transition-colors">
+              <GraduationCap size={20} />
+            </div>
 
-            <h2 className="text-4xl font-bold mt-20 leading-tight">
-              Your scholarship
-              <br />
-              journey starts here.
-            </h2>
+            <div>
 
+              <span className="text-[15px] font-bold text-[#10233f]">
+                ScholarSense
+              </span>
 
-            <p className="mt-6 text-blue-100 leading-relaxed">
-              Let AI discover scholarships that match your education,
-              category, academic performance and financial background.
-            </p>
+              <span className="text-[15px] font-medium text-blue-600 ml-1">
+                AI
+              </span>
 
+            </div>
+
+          </Link>
+
+          <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-400">
+            <ShieldCheck size={15} />
+            Secure authentication
           </div>
 
+        </div>
 
-          {/* AI CARD */}
+        {/* ================================================= */}
+        {/* AUTH CARD */}
+        {/* ================================================= */}
 
-          <div className="bg-white/10 border border-white/20 rounded-2xl p-5">
+        <div className="bg-white rounded-[30px] border border-slate-200/80 shadow-[0_30px_90px_rgba(15,35,65,0.10)] overflow-hidden grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr]">
 
-            <div className="flex items-center gap-3">
+          {/* ================================================= */}
+          {/* LEFT PANEL */}
+          {/* ================================================= */}
 
-              <div className="w-11 h-11 bg-white/20 rounded-xl flex items-center justify-center text-xl">
-                🤖
+          <section className="hidden lg:flex relative bg-[#0d213b] text-white p-12 xl:p-14 flex-col overflow-hidden">
+
+            {/* Decorative circles */}
+
+            <div className="absolute top-[-150px] right-[-120px] w-[400px] h-[400px] rounded-full border border-white/[0.07]" />
+
+            <div className="absolute top-[-90px] right-[-60px] w-[280px] h-[280px] rounded-full border border-white/[0.06]" />
+
+            <div className="absolute bottom-[-180px] left-[-120px] w-[430px] h-[430px] rounded-full bg-blue-500/[0.08] blur-3xl" />
+
+            {/* Vertical accent */}
+
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-400 via-indigo-500 to-blue-700" />
+
+            <div className="relative z-10">
+
+              {/* Logo */}
+
+              <div className="flex items-center gap-3">
+
+                <div className="w-11 h-11 rounded-xl bg-white/[0.08] border border-white/10 flex items-center justify-center">
+                  <GraduationCap size={23} />
+                </div>
+
+                <div>
+
+                  <p className="font-bold tracking-tight">
+
+                    ScholarSense
+
+                    <span className="text-blue-400 ml-1">
+                      AI
+                    </span>
+
+                  </p>
+
+                  <p className="text-[10px] text-slate-400 uppercase tracking-[0.18em] mt-0.5">
+                    Scholarship Intelligence
+                  </p>
+
+                </div>
+
               </div>
 
-              <div>
+              {/* Main copy */}
 
-                <p className="font-semibold">
-                  ScholarSense AI
+              <div className="mt-24">
+
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/10 text-blue-300 text-xs font-semibold">
+
+                  <Sparkles size={13} />
+
+                  AI-powered discovery
+
+                </div>
+
+                <h1 className="text-[42px] xl:text-[48px] font-bold leading-[1.08] tracking-tight mt-6">
+
+                  Find opportunities
+
+                  <br />
+
+                  <span className="text-blue-400">
+                    worth pursuing.
+                  </span>
+
+                </h1>
+
+                <p className="text-slate-300 text-[15px] leading-7 max-w-[420px] mt-6">
+
+                  ScholarSense AI helps students discover relevant
+                  scholarships based on their academic profile,
+                  background and eligibility.
+
                 </p>
 
-                <p className="text-sm text-blue-100">
-                  Ready to find your matches
-                </p>
+              </div>
+
+              {/* Features */}
+
+              <div className="mt-10 space-y-3">
+
+                {[
+                  "Personalized scholarship matching",
+                  "Verified opportunities",
+                  "Smart eligibility insights",
+                ].map((item) => (
+
+                  <div
+                    key={item}
+                    className="flex items-center gap-3 text-sm text-slate-300"
+                  >
+
+                    <CheckCircle2
+                      size={17}
+                      className="text-blue-400"
+                    />
+
+                    {item}
+
+                  </div>
+
+                ))}
 
               </div>
 
             </div>
 
-          </div>
+            {/* ================================================= */}
+            {/* TRUST / SECURITY CARD */}
+            {/* ================================================= */}
 
-        </div>
+            <div className="relative z-10 mt-auto pt-12">
 
+              <div className="rounded-2xl bg-white/[0.06] border border-white/[0.08] p-5">
 
-        {/* ================= RIGHT SIDE ================= */}
+                <div className="flex items-start gap-3">
 
-        <div className="p-8 md:p-12">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-300 shrink-0">
 
+                    <ShieldCheck size={19} />
 
-          {/* Mobile Logo */}
+                  </div>
 
-          <Link
-            to="/"
-            className="md:hidden text-xl font-bold text-blue-600"
-          >
-            🎓 ScholarSense AI
-          </Link>
+                  <div>
 
+                    <p className="text-sm font-semibold text-white">
+                      Your information matters
+                    </p>
 
-          {/* ================================================= */}
-          {/* FORGOT PASSWORD SCREEN */}
-          {/* ================================================= */}
+                    <p className="text-xs leading-5 text-slate-400 mt-1">
+                      Your academic and personal information
+                      is handled securely and responsibly.
+                    </p>
 
-          {showForgotPassword ? (
+                  </div>
 
-            <div className="mt-8 md:mt-4">
+                </div>
 
-              {/* Icon */}
-
-              <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-3xl">
-                🔐
               </div>
 
+            </div>
 
-              {/* Heading */}
+          </section>
 
-              <p className="text-blue-600 font-semibold mt-6">
-                Account Recovery
-              </p>
+          {/* ================================================= */}
+          {/* RIGHT PANEL */}
+          {/* ================================================= */}
 
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2">
-                Forgot your password?
-              </h1>
+          <section className="p-7 sm:p-10 xl:p-14">
 
-              <p className="text-gray-500 mt-3 leading-relaxed">
-                Enter the email address associated with your account
-                and we'll help you reset your password.
-              </p>
+            {/* Mobile branding */}
 
+            <div className="lg:hidden mb-8">
 
-              {/* SUCCESS MESSAGE */}
+              <div className="flex items-center gap-2">
 
-              {resetSent ? (
+                <div className="w-10 h-10 rounded-xl bg-[#0f2747] text-white flex items-center justify-center">
 
-                <div className="mt-8">
+                  <GraduationCap size={21} />
 
-                  <div className="bg-green-50 border border-green-200 rounded-2xl p-6">
+                </div>
 
-                    <div className="flex items-start gap-4">
+                <div>
 
-                      <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-xl">
-                        ✓
-                      </div>
+                  <p className="font-bold text-[#10233f]">
 
-                      <div>
+                    ScholarSense
 
-                        <h3 className="font-bold text-green-800">
-                          Reset link sent!
-                        </h3>
+                    <span className="text-blue-600 ml-1">
+                      AI
+                    </span>
 
-                        <p className="text-sm text-green-700 mt-1">
-                          If an account exists for{" "}
-                          <strong>{resetEmail}</strong>,
-                          a password reset link will be sent there.
-                        </p>
+                  </p>
+
+                  <p className="text-[10px] uppercase tracking-wider text-slate-400">
+                    Scholarship Intelligence
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            {/* ================================================= */}
+            {/* FORGOT PASSWORD */}
+            {/* ================================================= */}
+
+            {showForgotPassword ? (
+
+              <motion.div
+                initial={{ opacity: 0, x: 25 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4 }}
+              >
+
+                {/* Icon */}
+
+                <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center">
+
+                  <RotateCcw size={24} />
+
+                </div>
+
+                <p className="text-sm font-semibold text-blue-600 mt-7">
+                  Account recovery
+                </p>
+
+                <h2 className="text-3xl sm:text-[36px] font-bold tracking-tight text-[#10233f] mt-2">
+                  Reset your password
+                </h2>
+
+                <p className="text-slate-500 text-sm leading-6 mt-3 max-w-md">
+
+                  Enter the email address associated with your
+                  account. We'll send instructions to help you
+                  regain access.
+
+                </p>
+
+                {/* ================================================= */}
+                {/* RESET SUCCESS */}
+                {/* ================================================= */}
+
+                {resetSent ? (
+
+                  <motion.div
+                    initial={{
+                      opacity: 0,
+                      y: 15,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                    }}
+                    className="mt-8"
+                  >
+
+                    <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5">
+
+                      <div className="flex gap-3">
+
+                        <CheckCircle2
+                          size={21}
+                          className="text-emerald-600 mt-0.5"
+                        />
+
+                        <div>
+
+                          <p className="font-bold text-emerald-800">
+                            Reset link sent
+                          </p>
+
+                          <p className="text-sm text-emerald-700 leading-6 mt-1">
+
+                            If an account exists for{" "}
+
+                            <strong>
+                              {resetEmail}
+                            </strong>
+
+                            , we'll send password reset
+                            instructions there.
+
+                          </p>
+
+                        </div>
 
                       </div>
 
                     </div>
 
+                    <button
+                      type="button"
+                      onClick={handleBackToLogin}
+                      className="w-full mt-5 h-12 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50 hover:text-blue-600 transition"
+                    >
+
+                      <span className="flex items-center justify-center gap-2">
+
+                        <ArrowLeft size={17} />
+
+                        Back to login
+
+                      </span>
+
+                    </button>
+
+                  </motion.div>
+
+                ) : (
+
+                  /* RESET FORM */
+
+                  <form
+                    onSubmit={handleForgotPassword}
+                    className="mt-8 space-y-6"
+                  >
+
+                    <div>
+
+                      <label className="text-sm font-semibold text-slate-700">
+                        Email address
+                      </label>
+
+                      <div className="relative mt-2">
+
+                        <Mail
+                          size={18}
+                          className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                        />
+
+                        <input
+                          type="email"
+                          value={resetEmail}
+                          onChange={(e) =>
+                            setResetEmail(
+                              e.target.value
+                            )
+                          }
+                          placeholder="you@example.com"
+                          required
+                          className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-200 bg-slate-50/70 text-sm outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
+                        />
+
+                      </div>
+
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full h-12 rounded-xl bg-[#12345b] text-white font-semibold shadow-lg shadow-blue-900/10 hover:bg-blue-700 transition"
+                    >
+                      Send reset link
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleBackToLogin}
+                      className="w-full text-sm font-medium text-slate-500 hover:text-blue-600 transition"
+                    >
+                      ← Back to login
+                    </button>
+
+                  </form>
+
+                )}
+
+              </motion.div>
+
+            ) : (
+
+              /* ================================================= */
+              /* NORMAL LOGIN */
+              /* ================================================= */
+
+              <motion.div
+                initial={{
+                  opacity: 0,
+                  x: 25,
+                }}
+                animate={{
+                  opacity: 1,
+                  x: 0,
+                }}
+                transition={{
+                  duration: 0.45,
+                  delay: 0.05,
+                }}
+              >
+
+                {/* Heading */}
+
+                <div>
+
+                  <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-blue-600">
+
+                    <span className="w-6 h-px bg-blue-600" />
+
+                    Welcome back
+
                   </div>
 
+                  <h2 className="text-3xl sm:text-[38px] font-bold tracking-tight text-[#10233f] mt-3">
+                    Sign in to continue
+                  </h2>
 
-                  <button
-                    type="button"
-                    onClick={handleBackToLogin}
-                    className="w-full mt-6 border border-gray-300 text-gray-700 py-3.5 rounded-xl font-semibold hover:border-blue-500 hover:text-blue-600 transition"
-                  >
-                    ← Back to Login
-                  </button>
+                  <p className="text-slate-500 text-sm leading-6 mt-3">
+
+                    Access your personalized scholarship
+                    dashboard and discover opportunities matched
+                    to you.
+
+                  </p>
 
                 </div>
 
-              ) : (
-
-                /* RESET FORM */
+                {/* ================================================= */}
+                {/* LOGIN FORM */}
+                {/* ================================================= */}
 
                 <form
-                  onSubmit={handleForgotPassword}
-                  className="mt-8 space-y-6"
+                  onSubmit={handleLogin}
+                  className="mt-8 space-y-5"
                 >
 
-                  {/* Email */}
+                  {/* EMAIL */}
 
                   <div>
 
-                    <label className="block text-sm font-semibold text-gray-700">
-                      Email Address
+                    <label className="text-sm font-semibold text-slate-700">
+                      Email address
                     </label>
 
                     <div className="relative mt-2">
 
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                        ✉️
-                      </span>
+                      <Mail
+                        size={18}
+                        className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                      />
 
                       <input
                         type="email"
-                        value={resetEmail}
-                        onChange={(e) => setResetEmail(e.target.value)}
+                        value={email}
+                        onChange={(e) =>
+                          setEmail(e.target.value)
+                        }
                         placeholder="you@example.com"
                         required
-                        className="
-                          w-full
-                          pl-11
-                          pr-4
-                          py-3.5
-                          border
-                          border-gray-200
-                          rounded-xl
-                          bg-gray-50
-                          outline-none
-                          transition
-                          focus:bg-white
-                          focus:border-blue-500
-                          focus:ring-4
-                          focus:ring-blue-100
-                        "
+                        className="w-full h-12 pl-11 pr-4 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-slate-800 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 placeholder:text-slate-400"
                       />
 
                     </div>
 
                   </div>
 
+                  {/* PASSWORD */}
 
-                  {/* Send Button */}
+                  <div>
 
-                  <button
+                    <div className="flex items-center justify-between">
+
+                      <label className="text-sm font-semibold text-slate-700">
+                        Password
+                      </label>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setShowForgotPassword(true)
+                        }
+                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition"
+                      >
+                        Forgot password?
+                      </button>
+
+                    </div>
+
+                    <div className="relative mt-2">
+
+                      <Lock
+                        size={18}
+                        className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                      />
+
+                      <input
+                        type={
+                          showPassword
+                            ? "text"
+                            : "password"
+                        }
+                        value={password}
+                        onChange={(e) =>
+                          setPassword(e.target.value)
+                        }
+                        placeholder="Enter your password"
+                        required
+                        className="w-full h-12 pl-11 pr-12 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-slate-800 outline-none transition focus:bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 placeholder:text-slate-400"
+                      />
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setShowPassword(
+                            !showPassword
+                          )
+                        }
+                        className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-600 transition"
+                      >
+
+                        {showPassword ? (
+                          <EyeOff size={18} />
+                        ) : (
+                          <Eye size={18} />
+                        )}
+
+                      </button>
+
+                    </div>
+
+                  </div>
+
+                  {/* REMEMBER ME */}
+
+                  <label className="flex items-center gap-2.5 cursor-pointer">
+
+                    <input
+                      type="checkbox"
+                      className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                    />
+
+                    <span className="text-sm text-slate-500">
+                      Keep me signed in
+                    </span>
+
+                  </label>
+
+                  {/* LOGIN BUTTON */}
+
+                  <motion.button
                     type="submit"
-                    className="
-                      w-full
-                      bg-gradient-to-r
-                      from-blue-600
-                      to-indigo-600
-                      text-white
-                      py-3.5
-                      rounded-xl
-                      font-semibold
-                      shadow-lg
-                      shadow-blue-200
-                      hover:shadow-xl
-                      hover:-translate-y-0.5
-                      transition-all
-                      duration-300
-                    "
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.985 }}
+                    className="group w-full h-12 rounded-xl bg-[#12345b] text-white font-semibold shadow-[0_10px_25px_rgba(18,52,91,0.18)] hover:bg-blue-700 transition-colors"
                   >
-                    Send Reset Link →
-                  </button>
 
+                    <span className="flex items-center justify-center gap-2">
 
-                  {/* Back */}
+                      Sign in to ScholarSense
 
-                  <button
-                    type="button"
-                    onClick={handleBackToLogin}
-                    className="w-full text-gray-500 hover:text-blue-600 font-medium transition"
-                  >
-                    ← Back to Login
-                  </button>
+                      <ArrowRight
+                        size={17}
+                        className="group-hover:translate-x-1 transition-transform"
+                      />
+
+                    </span>
+
+                  </motion.button>
 
                 </form>
 
-              )}
+                {/* ================================================= */}
+                {/* CREATE ACCOUNT */}
+                {/* ================================================= */}
 
-            </div>
+                <div className="flex items-center gap-4 my-7">
 
-          ) : (
+                  <div className="h-px bg-slate-200 flex-1" />
 
-            /* ================================================= */
-            /* NORMAL LOGIN SCREEN */
-            /* ================================================= */
-
-            <>
-
-              {/* Heading */}
-
-              <div className="mt-6 md:mt-0">
-
-                <p className="text-blue-600 font-semibold">
-                  Welcome back 👋
-                </p>
-
-                <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2">
-                  Login to your account
-                </h1>
-
-                <p className="text-gray-500 mt-3">
-                  Continue your scholarship journey with ScholarSense AI.
-                </p>
-
-              </div>
-
-
-              {/* Login Form */}
-
-              <form
-                onSubmit={handleLogin}
-                className="mt-8 space-y-5"
-              >
-
-                {/* EMAIL */}
-
-                <div>
-
-                  <label className="block text-sm font-semibold text-gray-700">
-                    Email Address
-                  </label>
-
-                  <div className="relative mt-2">
-
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                      ✉️
-                    </span>
-
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      required
-                      className="
-                        w-full
-                        pl-11
-                        pr-4
-                        py-3.5
-                        border
-                        border-gray-200
-                        rounded-xl
-                        bg-gray-50
-                        outline-none
-                        transition
-                        focus:bg-white
-                        focus:border-blue-500
-                        focus:ring-4
-                        focus:ring-blue-100
-                      "
-                    />
-
-                  </div>
-
-                </div>
-
-
-                {/* PASSWORD */}
-
-                <div>
-
-                  <div className="flex justify-between items-center">
-
-                    <label className="text-sm font-semibold text-gray-700">
-                      Password
-                    </label>
-
-
-                    {/* FORGOT PASSWORD BUTTON */}
-
-                    <button
-                      type="button"
-                      onClick={() => setShowForgotPassword(true)}
-                      className="text-sm text-blue-600 hover:text-blue-700 font-medium"
-                    >
-                      Forgot password?
-                    </button>
-
-                  </div>
-
-
-                  <div className="relative mt-2">
-
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                      🔒
-                    </span>
-
-                    <input
-                      type={showPassword ? "text" : "password"}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Enter your password"
-                      required
-                      className="
-                        w-full
-                        pl-11
-                        pr-12
-                        py-3.5
-                        border
-                        border-gray-200
-                        rounded-xl
-                        bg-gray-50
-                        outline-none
-                        transition
-                        focus:bg-white
-                        focus:border-blue-500
-                        focus:ring-4
-                        focus:ring-blue-100
-                      "
-                    />
-
-
-                    {/* SHOW PASSWORD */}
-
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600"
-                    >
-                      {showPassword ? "🙈" : "👁️"}
-                    </button>
-
-                  </div>
-
-                </div>
-
-
-                {/* REMEMBER ME */}
-
-                <div className="flex items-center gap-2">
-
-                  <input
-                    type="checkbox"
-                    className="w-4 h-4 accent-blue-600"
-                  />
-
-                  <span className="text-sm text-gray-600">
-                    Remember me
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                    New here?
                   </span>
 
+                  <div className="h-px bg-slate-200 flex-1" />
+
                 </div>
 
-
-                {/* LOGIN BUTTON */}
-
-                <button
-                  type="submit"
-                  className="
-                    w-full
-                    bg-gradient-to-r
-                    from-blue-600
-                    to-indigo-600
-                    text-white
-                    py-3.5
-                    rounded-xl
-                    font-semibold
-                    shadow-lg
-                    shadow-blue-200
-                    hover:shadow-xl
-                    hover:-translate-y-0.5
-                    active:translate-y-0
-                    transition-all
-                    duration-300
-                  "
+                <motion.button
+                  type="button"
+                  onClick={handleCreateAccount}
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.985 }}
+                  className="group w-full h-12 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold hover:border-blue-300 hover:bg-blue-50/40 hover:text-blue-700 transition"
                 >
-                  Login to ScholarSense →
-                </button>
 
-              </form>
+                  <span className="flex items-center justify-center gap-2">
 
+                    Create a new account
 
-              {/* SIGNUP */}
+                    <ArrowLeft
+                      size={17}
+                      className="group-hover:-translate-x-1 transition-transform"
+                    />
 
-              <div className="text-center mt-8">
+                  </span>
 
-                <p className="text-gray-500">
+                </motion.button>
 
-                  Don't have an account?
+                {/* ================================================= */}
+                {/* SECURITY MESSAGE */}
+                {/* ================================================= */}
 
-                  {" "}
+                <div className="flex items-center justify-center gap-2 mt-7 text-[11px] text-slate-400">
 
-                  <Link
-                    to="/signup"
-                    className="text-blue-600 font-semibold hover:text-blue-700"
-                  >
-                    Create Account
-                  </Link>
+                  <ShieldCheck size={14} />
 
-                </p>
+                  Your information is protected and securely handled.
 
-              </div>
+                </div>
 
-            </>
+              </motion.div>
 
-          )}
+            )}
+
+          </section>
 
         </div>
 
+        {/* ================================================= */}
+        {/* FOOTER */}
+        {/* ================================================= */}
+
+        <p className="text-center text-[11px] text-slate-400 mt-5">
+
+          © {new Date().getFullYear()} ScholarSense AI ·
+          Intelligent scholarship discovery
+
+        </p>
+
       </div>
 
-    </div>
+    </motion.main>
   );
 }
 
 export default Login;
-

@@ -11,46 +11,21 @@ import AIChatbox from "./components/AIChatbox";
 
 function App() {
   return (
-    <BrowserRouter>
-
+    <BrowserRouter basename="/scholarship_ai">
       <Routes>
 
-        {/* Home */}
-        <Route
-          path="/"
-          element={<Home />}
-        />
+        <Route path="/" element={<Home />} />
 
-        {/* Authentication */}
-        <Route
-          path="/login"
-          element={<Login />}
-        />
+        <Route path="/login" element={<Login />} />
 
-        <Route
-          path="/signup"
-          element={<Signup />}
-        />
+        <Route path="/signup" element={<Signup />} />
 
-        {/* Student Profile */}
-        <Route
-          path="/profile"
-          element={<Profile />}
-        />
+        <Route path="/profile" element={<Profile />} />
 
-        {/* Dashboard */}
-        <Route
-          path="/dashboard"
-          element={<Dashboard />}
-        />
+        <Route path="/dashboard" element={<Dashboard />} />
 
-        {/* Scholarships */}
-        <Route
-          path="/scholarships"
-          element={<Scholarships />}
-        />
+        <Route path="/scholarships" element={<Scholarships />} />
 
-        {/* Scholarship Details */}
         <Route
           path="/scholarships/:id"
           element={<ScholarshipDetails />}
@@ -58,7 +33,6 @@ function App() {
 
       </Routes>
 
-      {/* AI Chatbox appears on every page */}
       <AIChatbox />
 
     </BrowserRouter>
