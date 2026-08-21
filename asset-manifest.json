@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/scholarship_ai/static/css/main.f0ba7af3.css",
-    "main.js": "/scholarship_ai/static/js/main.704bb740.js",
+    "main.css": "/scholarship_ai/static/css/main.23b94425.css",
+    "main.js": "/scholarship_ai/static/js/main.e8cc8d0b.js",
     "static/js/453.e47aff71.chunk.js": "/scholarship_ai/static/js/453.e47aff71.chunk.js",
     "index.html": "/scholarship_ai/index.html",
-    "main.f0ba7af3.css.map": "/scholarship_ai/static/css/main.f0ba7af3.css.map",
-    "main.704bb740.js.map": "/scholarship_ai/static/js/main.704bb740.js.map",
+    "main.23b94425.css.map": "/scholarship_ai/static/css/main.23b94425.css.map",
+    "main.e8cc8d0b.js.map": "/scholarship_ai/static/js/main.e8cc8d0b.js.map",
     "453.e47aff71.chunk.js.map": "/scholarship_ai/static/js/453.e47aff71.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.f0ba7af3.css",
-    "static/js/main.704bb740.js"
+    "static/css/main.23b94425.css",
+    "static/js/main.e8cc8d0b.js"
   ]
 }
